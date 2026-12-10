@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Year's Resolutions Icebreaker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#0e1220; --card:#161c30; --fg:#f4f1e8; --muted:#a3a9bd; --line:#2a3250;
+  --gold:#f2c14e; --accent:#f2c14e; --bar:#2c3558; --bar-mine:#6b5a1f;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f7f4ec; --card:#ffffff; --fg:#141a2e; --muted:#5d6479; --line:#ddd8c8;
+  --gold:#b8860b; --accent:#b8860b; --bar:#ece6d2; --bar-mine:#f2d98a; color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding:32px max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
+main{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-family:var(--display);font-size:clamp(28px,7vw,40px);line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.opt{position:relative;display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;
+  border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;overflow:hidden}
+.opt:hover{border-color:var(--fg)}
+.opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.opt[disabled]{cursor:default}
+.fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--bar);transition:width .5s ease}
+.opt.mine{border-color:var(--gold)}
+.opt.mine .fill{background:var(--bar-mine)}
+.row{position:relative;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.txt{min-width:0}
+.name{font-weight:600;display:block}
+.desc{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.opt.mine .desc{color:var(--fg)}
+.pct{font-family:var(--mono);font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.pct small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px}
+.msg{margin:0;font-size:13px;color:var(--muted)}
+.msg.err{color:#ff7b6b}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">Retro · January · Maintenance Sprint</span>
+    <h1>What's the resolution you've broken the fastest in your life?</h1>
+    <p class="lead">Pick one answer. Results update live and you can change your vote any time.</p>
+  </header>
+
+  <section class="card" aria-label="Poll">
+    <ul class="opts" id="opts"></ul>
+    <div class="foot"><span id="total">Loading votes…</span><span id="live"></span></div>
+  </section>
+
+  <p class="msg" id="msg" role="status"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ---------------------------------------------------------------
+// CONFIG: paste your project's *anon / publishable* key below.
+// Supabase Dashboard > Project Settings > API > "anon public".
+// This key is designed to be public. NEVER use the service_role key here.
+// ---------------------------------------------------------------
+const SUPABASE_URL = "https://dhfgtvuwxpssoovrpemo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Mp1VEdOJw5T88nWJVXD-AQ_Acn3CbFL";
+
+const OPTIONS = [
+  {k:"eating",  e:"🥗", n:"Eating healthier",   d:"The biscuits won within a week."},
+  {k:"sport",   e:"🏃", n:"Starting a sport",   d:"The trainers are still in the box."},
+  {k:"phone",   e:"📱", n:"Less phone time",    d:"Screen time report says otherwise."},
+  {k:"reading", e:"📚", n:"Reading more books", d:"Three bookmarks, zero finished books."},
+  {k:"saving",  e:"💰", n:"Saving money",       d:"The \"no more online shopping\" lasted until the first sale."},
+  {k:"dryjan",  e:"🍷", n:"Dry January",        d:"Officially lasted until the first \"just one\" with friends."},
+  {k:"wakeup",  e:"🛌", n:"Waking up early",    d:"The 6 a.m. alarm now only works as a decoration."}
+];
+
+const msgEl = document.getElementById("msg");
+const optsEl = document.getElementById("opts");
+let counts = {}, mine = null, client = null, voterId = null;
+
+// One anonymous id per browser (kept in localStorage)
+function getVoterId(){
+  try{
+    let id = localStorage.getItem("retro_voter_id");
+    if(!id){ id = crypto.randomUUID(); localStorage.setItem("retro_voter_id", id); }
+    return id;
+  }catch(e){ return crypto.randomUUID(); }
+}
+function getMine(){ try{return localStorage.getItem("retro_my_vote")}catch(e){return null} }
+function setMine(v){ try{localStorage.setItem("retro_my_vote", v)}catch(e){} }
+
+function build(){
+  optsEl.innerHTML = OPTIONS.map(o =>
+    `<li><button type="button" class="opt" data-k="${o.k}"><span class="fill"></span>
+      <span class="row"><span class="txt"><span class="name"><span aria-hidden="true">${o.e}</span>&nbsp; ${o.n}</span>
+      <span class="desc">${o.d}</span></span>
+      <span class="pct">0%<small>0 votes</small></span></span></button></li>`).join("");
+}
+
+function render(){
+  const total = OPTIONS.reduce((s,o)=>s+(counts[o.k]||0),0);
+  document.querySelectorAll(".opt").forEach(b=>{
+    const k = b.dataset.k, c = counts[k]||0, p = total ? Math.round(c/total*100) : 0;
+    b.querySelector(".fill").style.width = p+"%";
+    b.querySelector(".pct").innerHTML = p+"%<small>"+c+(c===1?" vote":" votes")+"</small>";
+    b.classList.toggle("mine", mine===k);
+    b.setAttribute("aria-pressed", mine===k ? "true":"false");
+  });
+  document.getElementById("total").textContent = total+(total===1?" vote":" votes")+(mine?" · yours is highlighted":"");
+}
+
+function say(text, err){ msgEl.textContent = text||""; msgEl.className = "msg"+(err?" err":""); }
+
+async function refresh(){
+  const { data, error } = await client.rpc("get_results");
+  if(error){ say("Could not load results. Check the Supabase setup (see README / SQL file).", true); return; }
+  say("");
+  counts = {};
+  (data||[]).forEach(r => counts[r.option_key] = Number(r.votes));
+  render();
+  document.getElementById("live").textContent = "● live";
+}
+
+async function vote(k){
+  if(mine===k) return;
+  const prev = mine;
+  mine = k; counts[k] = (counts[k]||0)+1;
+  if(prev) counts[prev] = Math.max(0,(counts[prev]||0)-1);
+  render();
+  const { error } = await client.rpc("cast_vote", { p_voter_id: voterId, p_option: k });
+  if(error){
+    mine = prev;
+    say("Your vote could not be saved. Please try again.", true);
+    refresh(); return;
+  }
+  setMine(k);
+  refresh();
+}
+
+build(); render();
+
+if(!SUPABASE_KEY || SUPABASE_KEY.startsWith("PASTE_")){
+  say("Setup needed: paste your Supabase anon key into SUPABASE_KEY at the top of the script in index.html.", true);
+  document.getElementById("total").textContent = "Not connected";
+} else {
+  client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  voterId = getVoterId();
+  mine = getMine();
+  optsEl.addEventListener("click", e => { const b = e.target.closest(".opt"); if(b) vote(b.dataset.k); });
+  refresh();
+  setInterval(refresh, 4000);   // live results: refresh every 4 seconds
+}
+</script>
+</body>
+</html>
