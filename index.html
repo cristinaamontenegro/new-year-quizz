@@ -2,150 +2,143 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>New Year's Resolutions — Retro Poll</title>
+<title>New Year's Resolutions Retrospective — Team Quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Kalam:wght@700&family=Nunito:wght@600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--night:#101426;--panel:#191f36;--ink:#f7f3e9;--muted:#b3bad0;--gold:#f6c85f;--pink:#ff8fa3;--mint:#83dfc1;--line:#394463;--display:"Playfair Display",Georgia,serif;--body:"DM Sans",sans-serif;--mono:"Space Mono",monospace;color-scheme:dark}
+:root{
+ --navy:#101d3c;--navy2:#17294d;--ink:#14213d;--white:#fffdf7;--gold:#ffc94f;
+ --yellow:#ffe6a3;--yellow2:#ffd16b;--pink:#ffd4d0;--pink2:#f49a91;
+ --mint:#d4f3df;--mint2:#8dd9b2;--blue:#d9e8ff;--line:#f8e9c9;
+ --body:"Nunito","DM Sans",sans-serif;--hand:"Kalam",cursive;--mono:"Space Mono",monospace;
+ color-scheme:dark;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 8%,#8eb8ff25,transparent 30%),radial-gradient(ellipse at 88% 18%,#ff8fa322,transparent 28%),radial-gradient(ellipse at 50% 100%,#83dfc114,transparent 38%),var(--night);color:var(--ink);font:16px/1.55 var(--body);padding:42px 22px 72px}
-body:before,body:after{content:"✦";position:fixed;color:var(--gold);opacity:.28;pointer-events:none;font-size:30px}
-body:before{top:12%;left:5%}body:after{top:24%;right:6%;font-size:20px;color:var(--pink)}
-main{max-width:1080px;margin:0 auto}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
-.eyebrow{font:700 12px var(--mono);letter-spacing:.15em;color:var(--gold)}
-.year{font:700 11px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 13px}
-.hero{text-align:center;padding:12px 18px 34px}
-.spark{font-size:38px;letter-spacing:13px;color:var(--gold);margin-bottom:14px}
-h1{font:800 clamp(42px,7vw,72px)/1.02 var(--display);letter-spacing:-.035em;margin:0 auto 18px;max-width:900px}
-h1 em{font-style:normal;color:var(--gold)}
-.lead{max-width:700px;margin:0 auto;color:var(--muted);font-size:18px}
-.prompt{display:inline-flex;margin-top:24px;padding:10px 16px;border:1px solid #f6c85f55;border-radius:999px;background:#f6c85f14;color:#ffe3a0;font-size:13px;font-weight:700}
-.card{background:linear-gradient(145deg,#202944f5,#191f36f5);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:0 24px 80px #0005}
-.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
-.cardhead strong{font:700 13px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-.live{font:700 11px var(--mono);color:var(--mint)}
-.live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:8px;box-shadow:0 0 10px var(--mint)}
-.opts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.opt{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;width:100%;min-height:176px;text-align:left;font:inherit;color:inherit;background:#0d122380;border:1px solid var(--line);border-radius:18px;padding:21px;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .18s,border-color .18s,background .18s}
-.opt:hover{transform:translateY(-3px);border-color:var(--gold);background:#0d1223c9}
-.opt:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.opt:disabled{cursor:wait;opacity:.8}
-.fill{position:absolute;z-index:-1;inset:auto 0 0;height:0;background:linear-gradient(90deg,#f6c85f33,#8eb8ff20);transition:height .45s}
-.opt.mine{border-color:var(--gold);box-shadow:inset 0 0 0 1px #f6c85f2e}
-.opt.mine .fill{background:linear-gradient(90deg,#f6c85f47,#ff8fa32e)}
-.option-top{display:flex;align-items:flex-start;gap:15px}
-.emoji{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:14px;background:#f6c85f1f;font-size:24px}
-.txt{min-width:0}
-.name{display:block;font-weight:700;font-size:19px;line-height:1.3}
-.desc{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:7px}
-.option-bottom{display:flex;justify-content:space-between;align-items:end;gap:10px}
-.hint{font:11px var(--mono);color:var(--muted)}
-.pct{font:700 21px var(--mono);white-space:nowrap;text-align:right;color:var(--gold)}
-.pct small{display:block;color:var(--muted);font:11px var(--mono);margin-top:3px}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:17px;border-top:1px solid var(--line);color:var(--muted);font:12px var(--mono)}
-.msg{min-height:22px;margin:16px 4px 0;text-align:center;color:var(--muted);font-size:13px}
-.msg.err{color:#ff9a91}
-.footer{text-align:center;color:#818aa5;font:11px var(--mono);letter-spacing:.08em;margin-top:34px}
-@media(max-width:700px){body{padding:24px 14px 45px}.topline{margin-bottom:18px}.hero{padding:8px 4px 24px}.opts{grid-template-columns:1fr}.opt{min-height:140px;padding:18px}.name{font-size:17px}.lead{font-size:15px}.spark{font-size:28px}.cardhead strong{font-size:11px}}
+body{margin:0;min-height:100vh;padding:28px 20px 46px;color:var(--white);font-family:var(--body);
+ background:radial-gradient(ellipse at 50% 0%,#263d6b 0,transparent 42%),linear-gradient(180deg,#101d3c,#0b1731 75%,#152344);overflow-x:hidden}
+body:before,body:after{position:fixed;pointer-events:none;content:"✦";color:#ffd36b;opacity:.65;text-shadow:0 0 18px #ffcf65;z-index:0}
+body:before{left:4%;top:12%;font-size:27px}body:after{right:5%;top:19%;font-size:20px}
+main{width:min(1320px,100%);margin:0 auto;position:relative;z-index:1}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 15px;max-width:1180px}
+.eyebrow{font:700 11px var(--mono);letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.year{font:700 10px var(--mono);letter-spacing:.08em;color:#ffe9b2;border:1px solid #e8c66c66;border-radius:999px;padding:7px 12px;background:#ffffff0b}
+.hero{text-align:center;margin:0 auto 26px;max-width:1000px}
+.fireworks{font-size:24px;letter-spacing:16px;color:#ffd36b;text-shadow:0 0 14px #ffc44e;margin:0 0 7px}
+.ribbon{position:relative;display:inline-block;max-width:100%;padding:16px 54px 13px;background:linear-gradient(180deg,#ffe7a4,#ffc95d);color:#14274a;clip-path:polygon(0 10%,8% 0,92% 0,100% 10%,96% 50%,100% 90%,88% 83%,85% 100%,15% 100%,12% 83%,0 90%,4% 50%);filter:drop-shadow(0 7px 0 #9c682e)}
+h1{font:900 clamp(30px,5vw,56px)/1.02 var(--hand);margin:0;letter-spacing:-.03em}
+.subtitle{font:700 clamp(16px,2.4vw,25px)/1.2 var(--hand);color:#20345b;margin:4px 0 0}
+.intro{color:#d8e1f4;font-size:15px;margin:15px auto 0;max-width:680px}
+.prompt{display:inline-flex;align-items:center;gap:8px;margin-top:13px;border:1px solid #ffd36b77;background:#ffd36b17;border-radius:999px;padding:7px 13px;color:#ffe4a0;font-size:11px;font-weight:900;letter-spacing:.07em}
+.board{border:2px solid #f8d88d;border-radius:25px;padding:14px;background:linear-gradient(145deg,#17294b,#101d3a);box-shadow:0 18px 55px #0006,inset 0 0 0 1px #ffffff12}
+.boardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 7px 14px}
+.boardhead strong{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffdf91}
+.live{font:700 10px var(--mono);color:#9ff0c6;letter-spacing:.08em;white-space:nowrap}
+.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#83e5b3;margin-right:7px;box-shadow:0 0 9px #83e5b3}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.option{--paper:var(--yellow);--accent:#b97916;--deep:#69440e;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:17px;min-width:0;min-height:206px;border:2px solid #fff9;border-radius:20px;padding:17px 17px 15px;background:linear-gradient(150deg,var(--white),var(--paper));color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden;box-shadow:0 5px 0 #07132b88;transition:transform .16s,box-shadow .16s,border-color .16s}
+.option:nth-child(3n+2){--paper:var(--pink);--accent:#d34c50;--deep:#762d37}
+.option:nth-child(3n){--paper:var(--mint);--accent:#208a66;--deep:#145a47}
+.option:nth-child(4n){--paper:var(--blue);--accent:#4779bc;--deep:#294b7d}
+.option:nth-child(5n){--paper:#f0dcf8;--accent:#9460b5;--deep:#603a7c}
+.option:nth-child(6n){--paper:#ffe0bd;--accent:#d17a31;--deep:#81471c}
+.option:hover{transform:translateY(-4px);box-shadow:0 9px 0 #07132b88;border-color:#fff}
+.option:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.option:disabled{cursor:wait;opacity:.82}
+@media(min-width:561px){.option:last-child:nth-child(3n+1){grid-column:2}}
+.option.selected{border-color:var(--accent);box-shadow:0 0 0 3px #fff8,0 7px 0 #07132b88}
+.option:before{content:"";position:absolute;right:-24px;top:-30px;width:110px;height:110px;border-radius:50%;background:#fff7}
+.option-top{display:flex;align-items:flex-start;gap:12px;position:relative}
+.emoji{flex:0 0 56px;height:56px;display:grid;place-items:center;border-radius:16px;background:#ffffffa8;font-size:34px;box-shadow:inset 0 0 0 1px #fff}
+.copy{min-width:0}
+.name{display:block;font-size:18px;font-weight:1000;line-height:1.2;color:#182746}
+.desc{display:block;margin-top:6px;color:#44516a;font-size:13px;line-height:1.35;font-weight:700}
+.option-bottom{position:relative;display:flex;justify-content:space-between;align-items:end;gap:10px;border-top:1px solid #25365725;padding-top:10px}
+.action{font:700 9px var(--mono);letter-spacing:.04em;color:var(--deep)}
+.result{text-align:right;color:var(--deep);font:900 20px var(--mono);white-space:nowrap}
+.result small{display:block;font:700 10px var(--mono);color:#526079;margin-top:2px}
+.bar{position:absolute;left:0;bottom:0;height:0;width:100%;background:var(--accent);opacity:.14;transition:height .4s;pointer-events:none}
+.option.selected .action{color:var(--accent)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:15px 7px 2px;color:#c5d0e7;font:11px var(--mono)}
+.message{min-height:22px;text-align:center;margin:12px 0 0;color:#d9e3f7;font-size:12px}
+.message.error{color:#ffaaa1}
+.footer{text-align:center;margin:22px 0 0;color:#e3c77f;font:10px var(--mono);letter-spacing:.13em}
+@media(max-width:850px){.options{grid-template-columns:repeat(2,minmax(0,1fr))}.option{min-height:185px}}
+@media(max-width:560px){body{padding:18px 11px 32px}.topline{align-items:flex-start}.eyebrow{font-size:9px}.year{font-size:8px}.ribbon{padding:13px 35px 12px}.fireworks{font-size:19px}.board{padding:9px;border-radius:19px}.boardhead{padding:4px 4px 11px}.options{grid-template-columns:1fr;gap:10px}.option{min-height:140px;padding:15px}.name{font-size:17px}.intro{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<div class="topline"><span class="eyebrow">RETRO · JANUARY · MAINTENANCE SPRINT</span><span class="year">NEW YEAR · NEW ME?</span></div>
-<header class="hero">
-<div class="spark" aria-hidden="true">✦ ✧ ✦</div>
-<h1>New year, <em>same old</em> me?</h1>
-<p class="lead">Which resolution did you break the fastest? Be honest — the new year is a judgement-free zone.</p>
-<div class="prompt">🥂 ONE VOTE · ZERO JUDGEMENT</div>
-</header>
-<section class="card" aria-label="New Year's resolutions poll">
-<div class="cardhead"><strong>Choose your resolution fail</strong><span class="live" id="live">CONNECTING</span></div>
-<ul class="opts" id="opts"></ul>
-<div class="foot"><span id="total">Loading votes…</span><span id="mine-label">Your vote is changeable</span></div>
-</section>
-<p class="msg" id="msg" role="status"></p>
-<div class="footer">HERE'S TO A FRESH START (AGAIN) ✦</div>
+ <div class="topline"><span class="eyebrow">RETRO · JANUARY · MAINTENANCE SPRINT</span><span class="year">✦ NEW YEAR · 2027 ✦</span></div>
+ <header class="hero">
+  <div class="fireworks" aria-hidden="true">✦　✧　✦</div>
+  <div class="ribbon"><h1>New Year's Resolutions</h1><p class="subtitle">The Retrospective Quiz</p></div>
+  <p class="intro">A fresh year, ambitious plans… and a few resolutions that didn't survive January. Which one did you break the fastest?</p>
+  <div class="prompt">🥂 ONE VOTE · ZERO JUDGEMENT</div>
+ </header>
+ <section class="board" aria-label="New Year's resolutions poll">
+  <div class="boardhead"><strong>🎆 Choose your resolution fail</strong><span class="live" id="live">CONNECTING</span></div>
+  <div class="options" id="options"></div>
+  <div class="foot"><span id="total">Loading votes…</span><span id="mine-label">You can change your vote at any time</span></div>
+ </section>
+ <p class="message" id="message" role="status"></p>
+ <div class="footer">HERE'S TO A FRESH START (AGAIN) ✦</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// Shared Supabase project. This quiz uses its own table and RPC functions.
 const SUPABASE_URL = "https://dhfgtvuwxpssoovrpemo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_gnKuPqDC4wCBNNrSwbANBw_KrNsp14Z";
-
 const OPTIONS=[
-{k:"eating",e:"🥗",n:"Eating healthier",d:"The biscuits won within a week."},
-{k:"sport",e:"🏃",n:"Starting a sport",d:"The trainers are still in the box."},
-{k:"phone",e:"📱",n:"Less phone time",d:"Screen time report says otherwise."},
-{k:"reading",e:"📚",n:"Reading more books",d:"Three bookmarks, zero finished books."},
-{k:"saving",e:"💰",n:"Saving money",d:"The “no more online shopping” lasted until the first sale."},
-{k:"dryjan",e:"🍷",n:"Dry January",d:"Officially lasted until the first “just one” with friends."},
-{k:"wakeup",e:"🛌",n:"Waking up early",d:"The 6 a.m. alarm now only works as a decoration."}
+ {k:"eating",e:"🥗",n:"Eating healthier",d:"The biscuits won within a week."},
+ {k:"sport",e:"🏃",n:"Starting a sport",d:"The trainers are still in the box."},
+ {k:"phone",e:"📱",n:"Less phone time",d:"Screen time report says otherwise."},
+ {k:"reading",e:"📚",n:"Reading more books",d:"Three bookmarks, zero finished books."},
+ {k:"saving",e:"💰",n:"Saving money",d:"The “no more online shopping” lasted until the first sale."},
+ {k:"dryjan",e:"🍷",n:"Dry January",d:"Officially lasted until the first “just one” with friends."},
+ {k:"wakeup",e:"🛌",n:"Waking up early",d:"The 6 a.m. alarm now only works as a decoration."}
 ];
-
-const msgEl=document.getElementById("msg"),optsEl=document.getElementById("opts");
-let counts={},mine=null,client=null,voterId=null,submitting=false;
-
-function voter(){
-  try{
-    let id=localStorage.getItem("new_year_quiz_voter_id");
-    if(!id){id=crypto.randomUUID();localStorage.setItem("new_year_quiz_voter_id",id)}
-    return id;
-  }catch(e){return crypto.randomUUID()}
-}
-function savedVote(){try{return localStorage.getItem("new_year_quiz_my_vote")}catch(e){return null}}
-function saveVote(v){try{localStorage.setItem("new_year_quiz_my_vote",v)}catch(e){}}
+const optionsEl=document.getElementById("options"),messageEl=document.getElementById("message");
+let client=null,counts={},mine=null,voterId=null,saving=false;
+function voter(){try{let v=localStorage.getItem("new_year_quiz_voter_id");if(!v){v=crypto.randomUUID();localStorage.setItem("new_year_quiz_voter_id",v)}return v}catch(e){return crypto.randomUUID()}}
+function saved(){try{return localStorage.getItem("new_year_quiz_my_vote")}catch(e){return null}}
+function save(v){try{localStorage.setItem("new_year_quiz_my_vote",v)}catch(e){}}
 function build(){
-  optsEl.innerHTML=OPTIONS.map(o=>`<li><button type="button" class="opt" data-k="${o.k}" aria-pressed="false"><span class="fill"></span><span class="option-top"><span class="emoji" aria-hidden="true">${o.e}</span><span class="txt"><span class="name">${o.n}</span><span class="desc">${o.d}</span></span></span><span class="option-bottom"><span class="hint">CAST YOUR VOTE ↗</span><span class="pct">0%<small>0 votes</small></span></span></button></li>`).join("");
+ optionsEl.innerHTML=OPTIONS.map(o=>`<button class="option" type="button" data-k="${o.k}" aria-pressed="false">
+ <span class="bar"></span><span class="option-top"><span class="emoji">${o.e}</span><span class="copy"><span class="name">${o.n}</span><span class="desc">${o.d}</span></span></span>
+ <span class="option-bottom"><span class="action">CAST YOUR VOTE ↗</span><span class="result">0%<small>0 votes</small></span></span></button>`).join("");
 }
 function render(){
-  const total=OPTIONS.reduce((s,o)=>s+(counts[o.k]||0),0);
-  document.querySelectorAll(".opt").forEach(b=>{
-    const k=b.dataset.k,c=counts[k]||0,p=total?Math.round(c/total*100):0;
-    b.querySelector(".fill").style.height=p+"%";
-    b.querySelector(".pct").innerHTML=p+"%<small>"+c+(c===1?" vote":" votes")+"</small>";
-    b.classList.toggle("mine",mine===k);
-    b.querySelector(".hint").textContent=mine===k?"✓ YOUR PICK":"CAST YOUR VOTE ↗";
-    b.setAttribute("aria-pressed",mine===k?"true":"false");
-    b.disabled=submitting;
-  });
-  document.getElementById("total").textContent=total+(total===1?" vote":" votes");
-  document.getElementById("mine-label").textContent=mine?"Your vote is highlighted":"Your vote is changeable";
+ const total=OPTIONS.reduce((s,o)=>s+(counts[o.k]||0),0);
+ document.querySelectorAll(".option").forEach(b=>{
+  const k=b.dataset.k,c=counts[k]||0,p=total?Math.round(c/total*100):0;
+  b.querySelector(".bar").style.height=p+"%";
+  b.querySelector(".result").innerHTML=p+"%<small>"+c+(c===1?" vote":" votes")+"</small>";
+  b.classList.toggle("selected",mine===k);b.setAttribute("aria-pressed",mine===k?"true":"false");
+  b.querySelector(".action").textContent=mine===k?"✓ YOUR PICK":"CAST YOUR VOTE ↗";b.disabled=saving;
+ });
+ document.getElementById("total").textContent=total+(total===1?" vote":" votes");
+ document.getElementById("mine-label").textContent=mine?"Your vote is highlighted · You can change it":"You can change your vote at any time";
 }
-function say(t,err){msgEl.textContent=t||"";msgEl.className="msg"+(err?" err":"")}
+function message(t,err){messageEl.textContent=t||"";messageEl.className="message"+(err?" error":"")}
 async function refresh(){
-  const{data,error}=await client.rpc("new_year_get_results");
-  if(error){
-    document.getElementById("live").textContent="OFFLINE";
-    say("Could not load results. Run the new_year_quiz_setup.sql script in the shared Supabase project.",true);
-    console.error("New Year Quiz results error:",error);
-    return;
-  }
-  counts={};(data||[]).forEach(r=>counts[r.option_key]=Number(r.votes));
-  render();document.getElementById("live").textContent="LIVE RESULTS";say("");
+ const{data,error}=await client.rpc("new_year_get_results");
+ if(error){document.getElementById("live").textContent="OFFLINE";message("Could not load results. Run new_year_quiz_setup.sql in your shared Supabase project.",true);console.error("New Year Quiz results error:",error);return}
+ counts={};(data||[]).forEach(r=>counts[r.option_key]=Number(r.votes));
+ render();document.getElementById("live").textContent="LIVE RESULTS";message("");
 }
 async function vote(k){
-  if(submitting||mine===k)return;
-  submitting=true;render();say("Saving your vote…");
-  const{error}=await client.rpc("new_year_cast_vote",{p_voter_id:voterId,p_option:k});
-  submitting=false;
-  if(error){
-    say("Your vote could not be saved. Check the Supabase SQL setup and try again.",true);
-    console.error("New Year Quiz vote error:",error);render();return;
-  }
-  mine=k;saveVote(k);await refresh();
+ if(saving||mine===k)return;
+ saving=true;render();message("Saving your vote…");
+ const{error}=await client.rpc("new_year_cast_vote",{p_voter_id:voterId,p_option:k});
+ saving=false;
+ if(error){message("Your vote could not be saved. Check the Supabase SQL setup and try again.",true);console.error("New Year Quiz vote error:",error);render();return}
+ mine=k;save(k);await refresh();
 }
 build();render();
-if(!SUPABASE_KEY){
-  document.getElementById("live").textContent="OFFLINE";
-  say("Setup needed: add your Supabase publishable key.",true);
-}else{
-  client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  voterId=voter();mine=savedVote();
-  optsEl.addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)vote(b.dataset.k)});
-  refresh();setInterval(refresh,5000);
-}
+client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+voterId=voter();mine=saved();
+optionsEl.addEventListener("click",e=>{const b=e.target.closest(".option");if(b)vote(b.dataset.k)});
+refresh();setInterval(refresh,5000);
 </script>
 </body>
 </html>
