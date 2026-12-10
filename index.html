@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>New Year's Resolutions Retrospective — Team Quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Kalam:wght@700&family=Nunito:wght@600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800;900&family=Kalam:wght@700&family=Nunito:wght@600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
  --navy:#101d3c;--navy2:#17294d;--ink:#14213d;--white:#fffdf7;--gold:#ffc94f;
@@ -35,7 +35,7 @@ h1{font:900 clamp(30px,5vw,56px)/1.02 var(--hand);margin:0;letter-spacing:-.03em
 .live{font:700 10px var(--mono);color:#9ff0c6;letter-spacing:.08em;white-space:nowrap}
 .live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#83e5b3;margin-right:7px;box-shadow:0 0 9px #83e5b3}
 .options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.option{--paper:var(--yellow);--accent:#b97916;--deep:#69440e;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:17px;min-width:0;min-height:206px;border:2px solid #fff9;border-radius:20px;padding:17px 17px 15px;background:linear-gradient(150deg,var(--white),var(--paper));color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden;box-shadow:0 5px 0 #07132b88;transition:transform .16s,box-shadow .16s,border-color .16s}
+.option{--paper:var(--yellow);--accent:#b97916;--deep:#69440e;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:9px;min-width:0;min-height:178px;border:2px solid #fff9;border-radius:20px;padding:17px 17px 15px;background:linear-gradient(150deg,var(--white),var(--paper));color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden;box-shadow:0 5px 0 #07132b88;transition:transform .16s,box-shadow .16s,border-color .16s}
 .option:nth-child(3n+2){--paper:var(--pink);--accent:#d34c50;--deep:#762d37}
 .option:nth-child(3n){--paper:var(--mint);--accent:#208a66;--deep:#145a47}
 .option:nth-child(4n){--paper:var(--blue);--accent:#4779bc;--deep:#294b7d}
@@ -50,9 +50,9 @@ h1{font:900 clamp(30px,5vw,56px)/1.02 var(--hand);margin:0;letter-spacing:-.03em
 .option-top{display:flex;align-items:flex-start;gap:12px;position:relative}
 .emoji{flex:0 0 56px;height:56px;display:grid;place-items:center;border-radius:16px;background:#ffffffa8;font-size:34px;box-shadow:inset 0 0 0 1px #fff}
 .copy{min-width:0}
-.name{display:block;font-size:18px;font-weight:1000;line-height:1.2;color:#182746}
-.desc{display:block;margin-top:6px;color:#44516a;font-size:13px;line-height:1.35;font-weight:700}
-.option-bottom{position:relative;display:flex;justify-content:space-between;align-items:end;gap:10px;border-top:1px solid #25365725;padding-top:10px}
+.name{display:block;font:700 24px/1.1 var(--hand);color:#182746;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desc{display:block;margin-top:3px;color:#44516a;font-size:13px;line-height:1.35;font-weight:700}
+.option-bottom{position:relative;display:flex;justify-content:space-between;align-items:end;gap:10px;border-top:1px solid #25365725;padding-top:7px}
 .action{font:700 9px var(--mono);letter-spacing:.04em;color:var(--deep)}
 .result{text-align:right;color:var(--deep);font:900 20px var(--mono);white-space:nowrap}
 .result small{display:block;font:700 10px var(--mono);color:#526079;margin-top:2px}
@@ -63,8 +63,15 @@ h1{font:900 clamp(30px,5vw,56px)/1.02 var(--hand);margin:0;letter-spacing:-.03em
 .message.error{color:#ffaaa1}
 .footer{text-align:center;margin:22px 0 0;color:#e3c77f;font:10px var(--mono);letter-spacing:.13em}
 @media(max-width:850px){.options{grid-template-columns:repeat(2,minmax(0,1fr))}.option{min-height:185px}}
-@media(max-width:560px){body{padding:18px 11px 32px}.topline{align-items:flex-start}.eyebrow{font-size:9px}.year{font-size:8px}.ribbon{padding:13px 35px 12px}.fireworks{font-size:19px}.board{padding:9px;border-radius:19px}.boardhead{padding:4px 4px 11px}.options{grid-template-columns:1fr;gap:10px}.option{min-height:140px;padding:15px}.name{font-size:17px}.intro{font-size:13px}}
+@media(max-width:560px){body{padding:18px 11px 32px}.topline{align-items:flex-start}.eyebrow{font-size:9px}.year{font-size:8px}.ribbon{padding:13px 35px 12px}.fireworks{font-size:19px}.board{padding:9px;border-radius:19px}.boardhead{padding:4px 4px 11px}.options{grid-template-columns:1fr;gap:10px}.option{min-height:140px;padding:15px}.name{font-size:22px;white-space:nowrap}.intro{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Global visual theme: New Year's retrospective board */
+h1{font-family:var(--hand)}
+.ribbon{background:linear-gradient(180deg,#ffe7a4,#ffc95d);color:#14274a;filter:drop-shadow(0 7px 0 #9c682e)}
+.eyebrow{color:var(--gold)}
+.year{color:#ffe9b2;border-color:#e8c66c66;background:#ffffff0b}
+
 </style>
 </head>
 <body>
